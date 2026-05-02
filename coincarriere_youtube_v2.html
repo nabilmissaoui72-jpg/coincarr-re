@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CoinCarrière — YouTube 1920x1080</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0b1827;
+  }
+
+  .scene {
+    position: absolute;
+    width: 1920px;
+    height: 1080px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+  .scene.active { opacity: 1; pointer-events: auto; }
+
+  /* ══ SCENE 1 ══ */
+  .s1 {
+    background: #0b1827;
+    flex-direction: column;
+  }
+  .dots-canvas { position: absolute; inset: 0; }
+
+  .s1-text {
+    color: #fff;
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+    opacity: 0;
+    transform: translateX(-140px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    position: relative; z-index: 2;
+  }
+  .s1-text.in { opacity: 1; transform: translateX(0); }
+  .s1-accent { color: #4aa3e8; display: block; margin-top: 20px; }
+
+  /* ══ SCENE 2 ══ */
+  .s2 {
+    background: #f5f7fa;
+    flex-direction: column;
+    gap: 0;
+    padding: 60px 160px;
+  }
+  .s2-title {
+    font-size: 64px; font-weight: 700; color: #0b1827;
+    margin-bottom: 60px;
+    opacity: 0; transform: translateY(-24px);
+    transition: opacity 0.4s, transform 0.4s;
+  }
+  .s2-title.in { opacity: 1; transform: translateY(0); }
+
+  .icon-list {
+    display: flex; flex-direction: row; gap: 48px;
+    width: 100%; justify-content: center;
+    margin-bottom: 60px;
+  }
+  .icon-item {
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+    background: #fff; border-radius: 32px;
+    padding: 52px 56px;
+    border-top: 10px solid #2e82d4;
+    width: 440px;
+    opacity: 0; transform: translateY(50px);
+    transition: opacity 0.4s, transform 0.4s;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  }
+  .icon-item.in { opacity: 1; transform: translateY(0); }
+  .icon-emoji { font-size: 72px; }
+  .icon-label { font-size: 40px; color: #0b1827; font-weight: 600; text-align: center; line-height: 1.3; }
+  .cross { color: #e24b4a; font-size: 60px; font-weight: 800; }
+
+  .s2-sub {
+    font-size: 48px; color: #2e82d4; font-weight: 700;
+    opacity: 0; transition: opacity 0.4s 0.2s;
+  }
+  .s2-sub.in { opacity: 1; }
+
+  /* ══ SCENE 3 ══ */
+  .s3 {
+    background: #0b1827;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 80px 140px;
+    gap: 80px;
+  }
+  .s3-left {
+    display: flex; flex-direction: column; align-items: center; gap: 32px;
+    flex: 0 0 360px;
+    opacity: 0; transform: translateX(-60px);
+    transition: opacity 0.55s, transform 0.55s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .s3-left.in { opacity: 1; transform: translateX(0); }
+  .logo-coin { font-size: 68px; font-weight: 800; color: #fff; letter-spacing: 5px; display: block; }
+  .logo-carriere { font-size: 68px; font-weight: 800; color: #4aa3e8; letter-spacing: 5px; display: block; }
+
+  .s3-right {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 40px;
+    flex: 1;
+  }
+  .s3-title {
+    color: #fff; font-size: 76px; font-weight: 800; line-height: 1.3;
+    opacity: 0; transition: opacity 0.5s 0.35s;
+  }
+  .s3-title.in { opacity: 1; }
+  .s3-hl { color: #4aa3e8; }
+
+  .steps { display: flex; flex-direction: column; gap: 20px; width: 100%; }
+  .step-pill {
+    background: rgba(46,130,212,0.16);
+    border: 3px solid rgba(46,130,212,0.4);
+    color: #7db9e8;
+    border-radius: 100px;
+    padding: 22px 52px;
+    font-size: 42px; font-weight: 600;
+    opacity: 0; transform: translateX(40px);
+    transition: opacity 0.35s, transform 0.35s;
+  }
+  .step-pill.in { opacity: 1; transform: translateX(0); }
+
+  /* ══ SCENE 4 ══ */
+  .s4 {
+    background: #dcfe11;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    padding: 80px 140px;
+    gap: 80px;
+  }
+  .s4-left {
+    display: flex; flex-direction: column; align-items: center; gap: 24px;
+    flex: 0 0 360px;
+    opacity: 0; transform: scale(0.7);
+    transition: opacity 0.45s, transform 0.5s cubic-bezier(0.34,1.4,0.64,1);
+  }
+  .s4-left.in { opacity: 1; transform: scale(1); }
+  .s4-coin { font-size: 60px; font-weight: 800; color: #0b1827; letter-spacing: 5px; display: block; }
+  .s4-carriere { font-size: 60px; font-weight: 800; color: #185fa5; letter-spacing: 5px; display: block; }
+
+  .s4-right {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
+    flex: 1;
+  }
+  .s4-main {
+    font-size: 84px; font-weight: 800; color: #0b1827; line-height: 1.2;
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.45s 0.25s, transform 0.45s 0.25s;
+  }
+  .s4-main.in { opacity: 1; transform: translateY(0); }
+  .s4-gratuit { color: #0b1827; font-size: 92px; display: block; margin-top: 12px; }
+
+  .s4-url {
+    font-size: 48px; color: #0b1827; font-weight: 600;
+    opacity: 0; transition: opacity 0.4s 0.55s;
+    text-decoration: underline;
+  }
+  .s4-url.in { opacity: 1; }
+
+  /* ══ PROGRESS BAR ══ */
+  .progress-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    height: 10px; background: rgba(255,255,255,0.15); z-index: 99;
+  }
+  .progress-fill {
+    height: 100%; background: #4aa3e8;
+    width: 0%; transition: width 0.1s linear;
+  }
+
+  /* ══ TIMER ══ */
+  .timer {
+    position: fixed; bottom: 18px; right: 32px;
+    color: rgba(255,255,255,0.45); font-size: 26px; font-weight: 500;
+    z-index: 100;
+  }
+
+  /* ══ PLAY OVERLAY ══ */
+  .play-overlay {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 200; cursor: pointer;
+    background: rgba(0,0,0,0.45);
+    transition: opacity 0.3s;
+  }
+  .play-overlay.hidden { opacity: 0; pointer-events: none; }
+  .play-circle {
+    width: 180px; height: 180px;
+    background: rgba(46,130,212,0.92);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; color: #fff;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  }
+</style>
+</head>
+<body>
+
+  <!-- SCENE 1 -->
+  <div class="scene s1 active" id="scene1">
+    <canvas class="dots-canvas" id="dotsCvs"></canvas>
+    <div class="s1-text" id="s1text">
+      Un enseignant vous quitte
+      <span class="s1-accent">en plein semestre ?</span>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene s2" id="scene2">
+    <div class="s2-title" id="s2title">Le recrutement classique :</div>
+    <div class="icon-list">
+      <div class="icon-item" id="ii1">
+        <span class="icon-emoji">💬</span>
+        <span class="icon-label">Facebook &amp; WhatsApp</span>
+        <span class="cross">✕</span>
+      </div>
+      <div class="icon-item" id="ii2">
+        <span class="icon-emoji">📋</span>
+        <span class="icon-label">CV non adaptés</span>
+        <span class="cross">✕</span>
+      </div>
+      <div class="icon-item" id="ii3">
+        <span class="icon-emoji">⏰</span>
+        <span class="icon-label">Heures perdues</span>
+        <span class="cross">✕</span>
+      </div>
+    </div>
+    <div class="s2-sub" id="s2sub">Fini le recrutement informel</div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene s3" id="scene3">
+    <div class="s3-left" id="s3left">
+      <svg width="300" height="300" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="65" cy="65" r="63" fill="#0d1827" stroke="#ffffff" stroke-width="3.5"/>
+        <path d="M 91,38 A 34,34 0 1,0 91,92" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 91,38 A 34,34 0 1,0 91,92" fill="none" stroke="#4aa3e8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 82,49 A 20,20 0 1,0 82,81" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 82,49 A 20,20 0 1,0 82,81" fill="none" stroke="#8ec8f0" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="logo-coin">Coin</span>
+        <span class="logo-carriere">Carrière</span>
+      </div>
+    </div>
+    <div class="s3-right">
+      <div class="s3-title" id="s3title">
+        Recrutez votre enseignant<br>en <span class="s3-hl">48h</span> chrono
+      </div>
+      <div class="steps">
+        <div class="step-pill" id="sp1">① Publiez le poste</div>
+        <div class="step-pill" id="sp2">② Candidats qualifiés</div>
+        <div class="step-pill" id="sp3">③ Recrutez vite</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene s4" id="scene4">
+    <div class="s4-left" id="s4left">
+      <svg width="240" height="240" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="65" cy="65" r="63" fill="#0d1827" stroke="#ffffff" stroke-width="3.5"/>
+        <path d="M 91,38 A 34,34 0 1,0 91,92" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M 91,38 A 34,34 0 1,0 91,92" fill="none" stroke="#4aa3e8" stroke-width="7" stroke-linecap="round"/>
+        <path d="M 82,49 A 20,20 0 1,0 82,81" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+        <path d="M 82,49 A 20,20 0 1,0 82,81" fill="none" stroke="#8ec8f0" stroke-width="5.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <span class="s4-coin">Coin</span>
+        <span class="s4-carriere">Carrière</span>
+      </div>
+    </div>
+    <div class="s4-right">
+      <div class="s4-main" id="s4main">
+        Publiez votre première annonce
+        <span class="s4-gratuit">gratuitement →</span>
+      </div>
+      <div class="s4-url" id="s4url">coincarriere.com</div>
+    </div>
+  </div>
+
+  <!-- Progress & Timer -->
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="timer" id="timerLabel">0:00</div>
+
+  <!-- Play overlay -->
+  <div class="play-overlay" id="playOverlay" onclick="startVideo()">
+    <div class="play-circle">▶</div>
+  </div>
+
+<script>
+const TOTAL = 30;
+const SCENES = [
+  { start:0,  end:5,  el:'scene1' },
+  { start:5,  end:12, el:'scene2' },
+  { start:12, end:22, el:'scene3' },
+  { start:22, end:30, el:'scene4' },
+];
+let t=0, iv=null, curS=0, animated=[false,false,false,false];
+
+/* Dots */
+const cvs = document.getElementById('dotsCvs');
+(function(){
+  const ctx = cvs.getContext('2d');
+  cvs.width=1920; cvs.height=1080;
+  for(let i=0;i<120;i++){
+    const x=(i*293+60)%1920, y=(i*137+40)%1080;
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=i%3===0?'rgba(74,163,232,0.28)':'rgba(255,255,255,0.05)';
+    ctx.fill();
+  }
+})();
+
+function anim(idx){
+  if(animated[idx]) return;
+  animated[idx]=true;
+  if(idx===0){
+    setTimeout(()=>document.getElementById('s1text').classList.add('in'),100);
+  } else if(idx===1){
+    setTimeout(()=>document.getElementById('s2title').classList.add('in'),100);
+    ['ii1','ii2','ii3'].forEach((id,i)=>setTimeout(()=>document.getElementById(id).classList.add('in'),300+i*550));
+    setTimeout(()=>document.getElementById('s2sub').classList.add('in'),2000);
+  } else if(idx===2){
+    setTimeout(()=>document.getElementById('s3left').classList.add('in'),100);
+    setTimeout(()=>document.getElementById('s3title').classList.add('in'),500);
+    ['sp1','sp2','sp3'].forEach((id,i)=>setTimeout(()=>document.getElementById(id).classList.add('in'),900+i*350));
+  } else if(idx===3){
+    setTimeout(()=>document.getElementById('s4left').classList.add('in'),100);
+    setTimeout(()=>document.getElementById('s4main').classList.add('in'),350);
+    setTimeout(()=>document.getElementById('s4url').classList.add('in'),650);
+  }
+}
+
+function showScene(idx){
+  SCENES.forEach((s,i)=>document.getElementById(s.el).classList.toggle('active',i===idx));
+  curS=idx; anim(idx);
+}
+
+function tick(){
+  t+=0.1;
+  if(t>TOTAL){ t=TOTAL; clearInterval(iv); return; }
+  document.getElementById('progressFill').style.width=(t/TOTAL*100)+'%';
+  document.getElementById('timerLabel').textContent='0:'+String(Math.floor(t)).padStart(2,'0');
+  for(let i=0;i<SCENES.length;i++){
+    if(t>=SCENES[i].start && t<SCENES[i].end && curS!==i){ showScene(i); break; }
+  }
+}
+
+function startVideo(){
+  document.getElementById('playOverlay').classList.add('hidden');
+  anim(0);
+  iv=setInterval(tick,100);
+}
+</script>
+</body>
+</html>
